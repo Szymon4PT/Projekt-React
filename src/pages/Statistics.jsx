@@ -1,6 +1,12 @@
 function Statistics({ myBooks }) {
   const totalBooks = myBooks.length;
-  const readBooks = myBooks.filter((book) => book.status === "read").length;
+  let readBooks = 0;
+
+  for (let i = 0; i < myBooks.length; i++) {
+    if (myBooks[i].status === "read") {
+      readBooks++;
+    }
+  }
 
   return (
     <div className="page">

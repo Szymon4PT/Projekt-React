@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
@@ -7,35 +6,70 @@ import Statistics from "./pages/Statistics";
 import Navbar from "./components/Navbar";
 import "./App.css";
 
+function loadBooks() {
+  return JSON.parse(localStorage.getItem("myBooks")) || [];
+}
+
 function App() {
-  const [myBooks, setMyBooks] = useState(
-    JSON.parse(localStorage.getItem("myBooks")) || []
-  );
+  const [myBooks, setMyBooks] = useState(loadBooks);
 
   useEffect(() => {
     localStorage.setItem("myBooks", JSON.stringify(myBooks));
   }, [myBooks]);
 
   function addBook(book) {
-    if (myBooks.some((item) => item.id === book.id)) {
+  for (let i = 0; i < myBooks.length; i++) {
+    if (myBooks[i].id === book.id) {
       return;
     }
+  }
 
-    setMyBooks([...myBooks, { ...book, status: "want" }]);
+  const newBook = {
+    id: book.id,
+    title: book.title,
+    authors: book.authors,
+    description: book.description,
+    cover: book.cover,
+    status: "want"
+  };
+
+    setMyBooks(myBooks.concat(newBook));
   }
 
   function removeBook(id) {
-    setMyBooks(myBooks.filter((book) => book.id !== id));
+  const updatedBooks = [];
+
+  for (let i = 0; i < myBooks.length; i++) {
+    if (myBooks[i].id !== id) {
+      updatedBooks.push(myBooks[i]);
+    }
   }
 
-  function changeStatus(id, newStatus) {
-    const updatedBooks = myBooks.map((book) => {
-      if (book.id === id) {
-        return { ...book, status: newStatus };
-      }
+    setMyBooks(updatedBooks);
+  }
 
-      return book;
-    });
+ function changeStatus(id, newStatus) {
+  const updatedBooks = [];
+
+  for (let i = 0; i < myBooks.length; i++) {
+    const book = myBooks[i];
+
+    if (book.id === id) {
+      const updatedBook = {
+        id: book.id,
+        title: book.title,
+        authors: book.authors,
+        description: book.description,
+        cover: book.cover,
+        rating: book.rating,
+        status: newStatus
+      };
+
+      updatedBooks.push(updatedBook);
+    } else {
+      updatedBooks.push(book);
+    }
+  }
 
     setMyBooks(updatedBooks);
   }
@@ -54,13 +88,9 @@ function App() {
     }
 
     setMyBooks((books) =>
-      books.map((book) => {
-        if (book.id === id) {
-          return { ...book, rating: rating };
-        }
-
-        return book;
-      })
+      books.map((book) =>
+        book.id === id ? { ...book, rating } : book
+      )
     );
   }
 
