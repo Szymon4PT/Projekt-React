@@ -32,70 +32,55 @@ function BookCard({ book, inLibrary, onAdd, onRemove, onStatusChange, onRate }) 
   }
 
   return (
-    <div className="book-card">
-      {book.cover ? (
-        <img src={book.cover} alt={"Okładka: " + book.title} />
-      ) : (
-        <div className="no-cover">Brak okładki</div>
-      )}
+    
+return (
+  <div className="book-card">
+    {cover}
 
-      <h3>{book.title}</h3>
-      <p className="authors">{book.authors}</p>
-      <p className="description">{description}</p>
+    <h3>{book.title}</h3>
+    <p className="authors">{book.authors}</p>
+    <p className="description">{description}</p>
 
-      {!inLibrary && onAdd && (
-        <button className="btn btn-add" onClick={() => onAdd(book)}>
-          Dodaj do biblioteki
-        </button>
-      )}
+    {!inLibrary && onAdd && (
+      <button className="btn btn-add" onClick={() => onAdd(book)}>
+        Dodaj do biblioteki
+      </button>
+    )}
 
-      {inLibrary && (
-        <>
-          <select
-            value={book.status}
-            onChange={(e) => onStatusChange(book.id, e.target.value)}
-          >
-            <option value="want">Chcę przeczytać</option>
-            <option value="reading">Aktualnie czytam</option>
-            <option value="read">Przeczytana</option>
-          </select>
+    {inLibrary && (
+      <>
+        <select
+          value={book.status}
+          onChange={(e) => onStatusChange(book.id, e.target.value)}
+        >
+          <option value="want">Chcę przeczytać</option>
+          <option value="reading">Aktualnie czytam</option>
+          <option value="read">Przeczytana</option>
+        </select>
 
-          <form className="rating-form" onSubmit={saveRating}>
-            <span>Ocena książki</span>
+        <form className="rating-form" onSubmit={saveRating}>
+          <span>Ocena książki</span>
 
-            <div className="rating-stars" role="group" aria-label="Ocena książki">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <button
-                  key={star}
-                  type="button"
-                  className={star <= rating ? "star selected" : "star"}
-                  aria-label={"Ocena " + star + " na 5"}
-                  aria-pressed={star === rating}
-                  disabled={saving}
-                  onClick={() => {
-                    setRating(star);
-                    setRatingError("");
-                  }}
-                >
-                  {star <= rating ? "★" : "☆"}
-                </button>
-              ))}
-            </div>
+          <div className="rating-stars" role="group" aria-label="Ocena książki">
+            {stars}
+          </div>
 
-            <button className="btn btn-add" type="submit" disabled={saving}>
-              {saving ? "Zapisywanie..." : "Zapisz ocenę"}
-            </button>
-
-            {ratingError && <p className="error">{ratingError}</p>}
-            {book.rating && <p>Zapisana ocena: {book.rating}/5</p>}
-          </form>
-
-          <button className="btn btn-remove" onClick={() => onRemove(book.id)}>
-            Usuń
+          <button className="btn btn-add" type="submit" disabled={saving}>
+            {buttonText}
           </button>
-        </>
-      )}
-    </div>
+
+          {ratingError && <p className="error">{ratingError}</p>}
+          {book.rating && <p>Zapisana ocena: {book.rating}/5</p>}
+        </form>
+
+        <button className="btn btn-remove" onClick={() => onRemove(book.id)}>
+          Usuń
+        </button>
+      </>
+    )}
+  </div>
+);
+
   );
 }
 
