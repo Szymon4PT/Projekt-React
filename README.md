@@ -32,8 +32,6 @@ Do uruchomienia projektu potrzebny jest Node.js w wersji obsługiwanej przez Vit
 6. Uruchom aplikację poleceniem `npm run dev`.
 7. Otwórz adres wyświetlony w terminalu.
 
-Plik `.env.local` nie powinien być publikowany na GitHubie. W ustawieniach klucza API należy ograniczyć jego użycie do Books API i adresu aplikacji. Klucz VITE jest widoczny w przeglądarce.
-
 Po zmianie klucza API należy ponownie uruchomić aplikację.
 
 
