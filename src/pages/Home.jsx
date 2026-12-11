@@ -37,7 +37,7 @@ function Home({ myBooks, addBook }) {
         title: item.volumeInfo.title || "Bez tytułu",
         authors: item.volumeInfo.authors?.join(", ") || "Nieznany autor",
         description: item.volumeInfo.description || "Brak opisu.",
-        cover: item.volumeInfo.imageLinks?.thumbnail?.replace("http://", "https://") || "",
+        cover: item.volumeInfo.imageLinks?.thumbnail || "",
       }));
 
       setBooks(results);

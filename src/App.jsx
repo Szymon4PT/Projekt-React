@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
@@ -6,42 +7,37 @@ import Statistics from "./pages/Statistics";
 import Navbar from "./components/Navbar";
 import "./App.css";
 
-function loadBooks() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("myBooks"));
-    return Array.isArray(saved) ? saved : [];
-  } catch {
-    return [];
-  }
-}
-
 function App() {
-  const [myBooks, setMyBooks] = useState(loadBooks);
+  const [myBooks, setMyBooks] = useState(
+    JSON.parse(localStorage.getItem("myBooks")) || []
+  );
 
   useEffect(() => {
     localStorage.setItem("myBooks", JSON.stringify(myBooks));
   }, [myBooks]);
 
   function addBook(book) {
-    setMyBooks((books) => {
-      if (books.some((item) => item.id === book.id)) {
-        return books;
-      }
+    if (myBooks.some((item) => item.id === book.id)) {
+      return;
+    }
 
-      return [...books, { ...book, status: "want" }];
-    });
+    setMyBooks([...myBooks, { ...book, status: "want" }]);
   }
 
   function removeBook(id) {
-    setMyBooks((books) => books.filter((book) => book.id !== id));
+    setMyBooks(myBooks.filter((book) => book.id !== id));
   }
 
   function changeStatus(id, newStatus) {
-    setMyBooks((books) =>
-      books.map((book) =>
-        book.id === id ? { ...book, status: newStatus } : book
-      )
-    );
+    const updatedBooks = myBooks.map((book) => {
+      if (book.id === id) {
+        return { ...book, status: newStatus };
+      }
+
+      return book;
+    });
+
+    setMyBooks(updatedBooks);
   }
 
   async function rateBook(id, rating) {
@@ -58,9 +54,13 @@ function App() {
     }
 
     setMyBooks((books) =>
-      books.map((book) =>
-        book.id === id ? { ...book, rating } : book
-      )
+      books.map((book) => {
+        if (book.id === id) {
+          return { ...book, rating: rating };
+        }
+
+        return book;
+      })
     );
   }
 
