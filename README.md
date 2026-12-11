@@ -25,7 +25,9 @@ Do uruchomienia projektu potrzebny jest Node.js w wersji obsługiwanej przez Vit
 4. Utwórz plik `.env.local` w folderze projektu obok `package.json`.
 5. Wpisz do niego swój klucz API:
 
+   ```env
    VITE_GOOGLE_BOOKS_KEY=twoj_klucz_api
+   ```
 
 6. Uruchom aplikację poleceniem `npm run dev`.
 7. Otwórz adres wyświetlony w terminalu.
